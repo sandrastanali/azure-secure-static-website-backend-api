@@ -6,8 +6,7 @@
     "keyVaultName": { "type": "string", "minLength": 3, "maxLength": 24, "metadata": { "description": "Globally unique Key Vault name." } },
     "adminUsername": { "type": "string", "defaultValue": "azureadmin" },
     "sshPublicKey": { "type": "string", "metadata": { "description": "SSH public key. No SSH NSG rule is opened; use Bastion or private administration." } },
-    "vmSize": { "type": "string", "defaultValue": "Standard_B1ms" },
-    "adminPassword": { "type": "secureString", "metadata": { "description": "Local VM admin password; SSH key is also configured." } }
+    "vmSize": { "type": "string", "defaultValue": "Standard_B1ms" }
   },
   "variables": {
     "vnetName": "secure-api-vnet",
@@ -27,7 +26,7 @@
       "properties": {
         "supportsHttpsTrafficOnly": true,
         "minimumTlsVersion": "TLS1_2",
-        "allowBlobPublicAccess": true,
+        "allowBlobPublicAccess": false,
         "publicNetworkAccess": "Enabled",
         "staticWebsite": { "enabled": true, "indexDocument": "index.html", "errorDocument404Path": "404.html" }
       }
