@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Azure static website connected to a secure backend API.">
+  <title>Azure Cloud Project | Static Website + API</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Azure Cloud Project</a>
+    <span class="tag">Blob Storage · Linux VM · Key Vault</span>
+  </header>
+  <main class="hero">
+    <p class="eyebrow">CLOUD COMPUTING PROJECT</p>
+    <h1>Secure static website.<br><span>Connected backend API.</span></h1>
+    <p class="intro">A static website hosted on Azure Blob Storage, connected through an HTTPS edge endpoint to a Python API running on an Ubuntu virtual machine.</p>
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">LIVE API DEMO</p>
+          <h2>Backend connection</h2>
+        </div>
+        <span id="status" class="status">Not checked</span>
+      </div>
+      <p id="message">Use the button to request data from the backend API.</p>
+      <button id="load-data" type="button">Connect to API</button>
+      <pre id="output" aria-live="polite">Waiting for request…</pre>
+    </section>
+  </main>
+  <footer>Azure Static Website + Backend API · Infrastructure as Code with ARM</footer>
+  <script src="app.js"></script>
+</body>
+</html>
