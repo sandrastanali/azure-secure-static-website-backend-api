@@ -27,7 +27,6 @@ User=azureapi
 Group=azureapi
 WorkingDirectory=/opt/azure-static-api
 Environment=KEY_VAULT_URL=
-Environment=CORS_ALLOWED_ORIGINS=*
 ExecStart=/opt/azure-static-api/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
 Restart=always
 RestartSec=5
