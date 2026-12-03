@@ -63,7 +63,6 @@
       "properties": {
         "securityRules": [
           { "name": "Allow-FrontDoor-HTTP", "properties": { "priority": 100, "protocol": "Tcp", "access": "Allow", "direction": "Inbound", "sourceAddressPrefix": "AzureFrontDoor.Backend", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "80" } },
-          { "name": "Allow-FrontDoor-HTTPS", "properties": { "priority": 110, "protocol": "Tcp", "access": "Allow", "direction": "Inbound", "sourceAddressPrefix": "AzureFrontDoor.Backend", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "443" } }
         ]
       }
     },
@@ -116,7 +115,6 @@
         "osProfile": {
           "computerName": "[variables('vmName')]",
           "adminUsername": "[parameters('adminUsername')]",
-          "adminPassword": "[parameters('adminPassword')]",
           "linuxConfiguration": { "disablePasswordAuthentication": true, "ssh": { "publicKeys": [ { "path": "[format('/home/{0}/.ssh/authorized_keys', parameters('adminUsername'))]", "keyData": "[parameters('sshPublicKey')]" } ] } }
         },
         "storageProfile": {
