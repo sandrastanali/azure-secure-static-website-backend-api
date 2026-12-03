@@ -62,7 +62,7 @@
       "location": "[resourceGroup().location]",
       "properties": {
         "securityRules": [
-          { "name": "Allow-FrontDoor-HTTP", "properties": { "priority": 100, "protocol": "Tcp", "access": "Allow", "direction": "Inbound", "sourceAddressPrefix": "AzureFrontDoor.Backend", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "80" } },
+          { "name": "Allow-FrontDoor-HTTP", "properties": { "priority": 100, "protocol": "Tcp", "access": "Allow", "direction": "Inbound", "sourceAddressPrefix": "AzureFrontDoor.Backend", "sourcePortRange": "*", "destinationAddressPrefix": "*", "destinationPortRange": "80" } }
         ]
       }
     },
