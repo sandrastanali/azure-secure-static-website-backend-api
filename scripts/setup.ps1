@@ -25,16 +25,12 @@ if (-not (Test-Path $SshPublicKeyPath)) {
 }
 
 $sshKey = (Get-Content $SshPublicKeyPath -Raw).Trim()
-$adminPassword = [System.Web.Security.Membership]::GeneratePassword(32, 8)
-# ARM requires the password parameter even though password authentication is disabled.
-# A one-time random value is generated locally and is never written to this repository.
 $parameters = @{
     storageAccountName = $StorageAccountName.ToLowerInvariant()
     keyVaultName = $KeyVaultName.ToLowerInvariant()
     adminUsername = $AdminUsername
     sshPublicKey = $sshKey
     vmSize = $VmSize
-    adminPassword = $adminPassword
 }
 
 az group create --name $ResourceGroup --location $Location --only-show-errors | Out-Null
@@ -42,8 +38,12 @@ if ($LASTEXITCODE -ne 0) { throw "Resource group creation failed." }
 
 $parameterFile = Join-Path $env:TEMP ("azure-project-parameters-" + [guid]::NewGuid() + ".json")
 try {
-    @{ '$schema' = 'https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#'; contentVersion = '1.0.0.0'; parameters = ($parameters.GetEnumerator() | ForEach-Object { @{ $_.Key = @{ value = $_.Value } } } | ForEach-Object { $_ }) } |
-        ConvertTo-Json -Depth 10 | Set-Content -Path $parameterFile -Encoding utf8
+    $parameterValues = @{}
+    foreach ($entry in $parameters.GetEnumerator()) {
+        $parameterValues[$entry.Key] = @{ value = $entry.Value }
+    }
+    $parameterDocument = @{ '$schema' = 'https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#'; contentVersion = '1.0.0.0'; parameters = $parameterValues }
+    $parameterDocument | ConvertTo-Json -Depth 10 | Set-Content -Path $parameterFile -Encoding utf8
 
     az deployment group create --resource-group $ResourceGroup --template-file (Join-Path $PSScriptRoot "../infra/deploy.json") --parameters "@$parameterFile" --name "secure-static-api-deploy" --only-show-errors
     if ($LASTEXITCODE -ne 0) { throw "ARM deployment failed." }
